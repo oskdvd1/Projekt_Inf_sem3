@@ -1,7 +1,7 @@
 #pragma once                         
 #include <SFML/Graphics.hpp>       
 #include "Paletka.h"// dodaje paletke bo pilka musi znac ten plik by sprawdzac kolizje
-
+#include "Stone.h"//pilka musi znac blok zeby sprawdzac kolizje
 class Pilka
 {
 private:
@@ -16,6 +16,7 @@ public:
     void bounceY();//odbija w pionie (zmiana kierunku vy)
     void collideWalls(float width, float height); //odbija od lewej i prawej sciany i sufitu
     bool collidePaddle(const Paletka& p);// sprawdza kolizje z paletka, daje true jesli trafila
+    bool collideStone(const Stone& s); //kolizja z blokiem, zwraca true jesli trafila
     void draw(sf::RenderTarget& target);//rysuje pilke 
 
     float getX() const;// gettery do odczytu (potrzebne do main i kolizji)

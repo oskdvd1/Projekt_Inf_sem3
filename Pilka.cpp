@@ -1,6 +1,6 @@
 #include "Pilka.h"
 #include <cmath> //potrzebne do wartosci bezwzglednej
-
+#include <algorithm> //potrzebne do std::min i max
 Pilka::Pilka(float x_in, float y_in, float vx_in, float vy_in, float radius_in) : x(x_in), y(y_in), vx(vx_in), vy(vy_in), radius(radius_in)  //wpisuje wartosci do pol
 {
     shape.setRadius(radius);// rozmiar kola
@@ -62,7 +62,52 @@ bool Pilka::collidePaddle(const Paletka& p)
     }
     return false; //nie trafila
 }
-
+bool Pilka::collideStone(const Stone& s)
+{
+    if (s.isDestroyed()) // zniszczony blok nie istnieje dla pilki
+    {
+        return false;
+    }
+    float lewo = s.getPosition().x; // lewa krawedz bloku          
+    float gora = s.getPosition().y;//gorna krawedz bloku
+    float prawo = lewo + s.getSize().x;// prawa krawedz bloku
+    float dol = gora + s.getSize().y;// dolna krawedz bloku
+    //punkt bloku najblizszy srodkowi pilki
+    float najblizszyX = std::max(lewo, std::min(x, prawo));
+    float najblizszyY = std::max(gora, std::min(y, dol));
+    float dx = x - najblizszyX;// odleglosc srodka pilki od tego punktu w poziomie
+    float dy = y - najblizszyY;// oraz w pionie
+    if (dx * dx + dy * dy > radius * radius)// odleglosc wieksza niz promien , czyli pilka nie dotyka
+    {
+        return false;
+    }
+    if (std::abs(dx) > std::abs(dy))// pilka jest bardziej z boku niz z gory/dolu
+    {
+        if (vx > 0.f)// leciala w prawo, czyli uderzyla w lewy bok bloku
+        {
+            x = lewo - radius;//wypycha ja na lewo od bloku
+        }
+        else// leciala w lewo czyli uderzyla w prawy bok bloku
+        {
+            x = prawo + radius;//wypycha ja na prawo od bloku
+        }
+        bounceX();//odbija poziomo
+    }
+    else// pilka uderzyla w gore lub dol bloku
+    {
+        if (vy > 0.f)// leciala w dol, czyli uderzyla w gore bloku
+        {
+            y = gora - radius;// wypycha ja nad blok
+        }
+        else// leciala w gore czyli uderzyla w spod bloku
+        {
+            y = dol + radius;// wypycha ja pod blok
+        }
+        bounceY();// odbija pionowo
+    }
+    shape.setPosition({x, y});
+    return true; //trafila w blok
+}
 void Pilka::draw(sf::RenderTarget& target)
 {
     target.draw(shape);// narysuj kolo w oknie
