@@ -17,8 +17,8 @@ public:
     void collideWalls(float width, float height); //odbija od lewej i prawej sciany i sufitu
     bool collidePaddle(const Paletka& p);// sprawdza kolizje z paletka, daje true jesli trafila
     bool collideStone(const Stone& s); //kolizja z blokiem, zwraca true jesli trafila
+    void reset(sf::Vector2f pos, sf::Vector2f vel); //ustawia pilke w miejscu pos i nadaje jej predkosc vel(wczytywanie gry)
     void draw(sf::RenderTarget& target);//rysuje pilke 
-
     float getX() const;// gettery do odczytu (potrzebne do main i kolizji)
     float getY() const;
     float getVx() const;

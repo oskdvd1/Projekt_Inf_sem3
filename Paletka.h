@@ -15,6 +15,7 @@ public: // zewnetrzne pliki moga korzystac z tego
     void moveLeft(); //przesun paletke w lewo
     void moveRight(); //przesun paletke w prawo
     void clampToBounds(float width); // nie pozwala paletce wyjsc poza ekran
+    void setPosition(sf::Vector2f pos); //ustawia paletke w podanym miejscu(przydatne do wczytywania gry)
     void draw(sf::RenderTarget& target); // narysuj paletke w oknie 
     float getX() const; //gettery pozwalaja odczytac wartosc ale jej nie zmieniaja, const powoduje ze ta metoda nic nie zmienia w obiekcie
     float getY() const; 

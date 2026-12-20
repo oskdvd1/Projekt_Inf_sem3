@@ -108,6 +108,14 @@ bool Pilka::collideStone(const Stone& s)
     shape.setPosition({x, y});
     return true; //trafila w blok
 }
+void Pilka::reset(sf::Vector2f pos, sf::Vector2f vel)
+{
+    x = pos.x; //nowa pozycja i nowa predkosc
+    y = pos.y;
+    vx = vel.x;
+    vy = vel.y;
+    shape.setPosition({x,y}); //pilka tez musi sie przestawic
+}
 void Pilka::draw(sf::RenderTarget& target)
 {
     target.draw(shape);// narysuj kolo w oknie

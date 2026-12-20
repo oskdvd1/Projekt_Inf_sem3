@@ -30,6 +30,12 @@ void Paletka::clampToBounds(float width)
     }
     shape.setPosition({x, y});//zapisuje poprawiona pozycje w prostokacie 
 }
+void Paletka::setPosition(sf::Vector2f pos)
+{
+    x = pos.x;//zapamietuje nowe wspolrzedne
+    y = pos.y;
+    shape.setPosition({x,y}); //przestawia prostokat w oknie
+}
 void Paletka::draw(sf::RenderTarget& target)
 {
     target.draw(shape);// narysuj prostokat w oknie (target to okno)

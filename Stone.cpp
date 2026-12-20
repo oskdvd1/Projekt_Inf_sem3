@@ -40,7 +40,10 @@ bool Stone::isDestroyed() const
 {
     return m_jestZniszczony;
 }
-
+int Stone::getHP()const
+{
+    return m_punktyZycia; //oddaje liczbe zyc
+}
 void Stone::draw(sf::RenderTarget& target) const
 {
     if (!m_jestZniszczony)// zniszczonych blokow nie rysujemy         

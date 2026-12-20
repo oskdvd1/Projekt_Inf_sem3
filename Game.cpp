@@ -1,6 +1,6 @@
 #include "Game.h"
 #include <iostream>                
-
+#include "GameState.h" //zrzut stanu gry do zapisu i odczyt
 const float SZEROKOSC = 800.f; //okno jest w main ale game musi znac jego rozmiar
 const float WYSOKOSC = 600.f;    
 
@@ -13,6 +13,7 @@ Game::Game()
     const int ILOSC_WIERSZY = 7;                    
     const float ROZMIAR_BLOKU_Y = 25.f;             
     const float ROZMIAR_BLOKU_X = (SZEROKOSC - (ILOSC_KOLUMN - 1) * 2.f) / ILOSC_KOLUMN;
+    m_rozmiarBloku = sf::Vector2f(ROZMIAR_BLOKU_X, ROZMIAR_BLOKU_Y);//zapamietuje rozmiar bloku na pozniej
     for (int y = 0; y < ILOSC_WIERSZY; y++)// petla po rzedach od gory
     {
         for (int x = 0; x < ILOSC_KOLUMN; x++)// w kazdym rzedzie petla po kolumnach
@@ -24,6 +25,7 @@ Game::Game()
             m_bloki.emplace_back(sf::Vector2f(posX, posY), sf::Vector2f(ROZMIAR_BLOKU_X, ROZMIAR_BLOKU_Y), L);
         }
     }
+    m_blokiNaStart = (int)m_bloki.size();
 }
 void Game::update(sf::Time dt)
 {
@@ -76,4 +78,36 @@ void Game::render(sf::RenderTarget& target)
 bool Game::isOver() const
 {
     return m_koniec;
+}
+
+void Game::saveGame()
+{
+    GameState stan;//pusty zrzut stanu
+    stan.capture(m_paletka, m_pilka, m_bloki);//przepisuje dane z gry
+    if (stan.saveToFile("zapis.txt"))//zapisuje zrzut do pliku
+    {
+        std::cout << "Gra zapisana!\n";
+    }
+    else {
+        std::cout << "Nie udalo sie zapisac gry!\n";
+    }
+}
+
+bool Game::loadGame()
+{
+    GameState stan; //pusty zrzut stanu
+    if(!stan.loadFromFile("zapis.txt"))//proboje wczytac plik do zrzutu
+    {
+        std::cout << "Nie udalo sie wczytac gry\n";
+        return false; //nie wczytano, nic nie zmieniam
+    }
+    stan.apply(m_paletka,m_pilka,m_bloki,m_rozmiarBloku); //przepisuje zrzut do prawdziwych obiektow
+    m_koniec = false; //wczytana gra trwa
+    std::cout << "Gra wczytana!\n";
+    return true;
+}
+
+int Game::getScore() const
+{
+    return m_blokiNaStart - (int)m_bloki.size();
 }

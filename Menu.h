@@ -1,7 +1,7 @@
 #pragma once                         
 #include <SFML/Graphics.hpp>         
 #include <vector>         
-#define MAX_LICZBA_POZIOMOW 3 //ile pozycji ma menu
+#define MAX_LICZBA_POZIOMOW 4 //ile pozycji ma menu
 
 class Menu
 {
